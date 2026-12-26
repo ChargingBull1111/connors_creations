@@ -67,6 +67,7 @@
     const tags = el('span', 'tags');
     if (p.badge) tags.append(el('span', 'tag gold', p.badge));
     if (p.tag) tags.append(el('span', 'tag', p.tag));
+    if (p.device) tags.append(el('span', 'tag device', p.device));
     if (tags.firstChild) info.append(tags);
     a.append(shot, info);
     return a;
@@ -119,6 +120,7 @@
     const text = (id, v) => { $(id).hidden = !v; return v; };
     if (text('p-badge', p.badge)) $('p-badge').textContent = p.badge;
     if (text('p-tag', p.tag)) $('p-tag').textContent = p.tag;
+    if (text('p-device', p.device)) $('p-device').textContent = p.device;
     const parts = [];
     if (p.note) parts.push(el('p', 'note', p.note));
     const course = [p.course && '**Class:** ' + p.course, p.covers && '**Covers:** ' + p.covers].filter(Boolean);

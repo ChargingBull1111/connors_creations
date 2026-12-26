@@ -14,6 +14,7 @@
    subject     Study only: an id from "subjects" below.
    tag         Small label, like "Game" or "Interactive". Leave out for none.
    badge       A gold label next to the tag, like "Favorite". Leave out for none.
+   device      A second label, like "Computer only". Leave out for none.
    screenshot  The picture's file name, in  screenshots/ .
    file        The file's name, in  projects/ .       Use file OR link,
    link        A full web address. Opens in a new tab.        not both.
@@ -45,7 +46,7 @@ window.SITE = {
   // The text at the top. Each line in quotes is its own paragraph.
   intro: [
     "Things I've made, all in one place: games, interactive projects and study pages.",
-    "Pick a tab, then click any card to see what it is and open it. Everything works on computers and phones."
+    "Pick a tab, then click any card to see what it is and open it. Everything works on computers and phones unless stated otherwise."
   ],
 
   tabs: [
@@ -89,7 +90,7 @@ window.SITE = {
       made: "Ball physics with gravity, air drag, spin and bounce. The tips come from thousands of points played by test bots."
     },
     {
-      id: "lordship", name: "Lordship", tab: "projects", tag: "Game",
+      id: "lordship", name: "Lordship", tab: "projects", tag: "Game", device: "Computer only",
       screenshot: "lordship.jpg",
       link: "https://chargingbull1111.github.io/lordship/",
       what: "A medieval village game. You're the overseer: you don't control villagers directly. You plan zones, buildings and jobs, then keep everyone fed, paid, warm and safe.",

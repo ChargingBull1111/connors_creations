@@ -50,6 +50,7 @@ main { max-width: 1240px; margin: 0 auto; background: var(--blue); border: 5px s
 .tags { display: flex; gap: 6px; flex: none; }
 .tags:not(:has(> :not([hidden]))) { display: none; }
 .tag { background: var(--ball); color: var(--navy); font-size: 14px; font-weight: 600; padding: 3px 10px; white-space: nowrap; }
+.tag.device { background: #fff; }
 .tag.gold { background: linear-gradient(135deg, #ffe48a, #f2b61c 55%, #d99a06); }
 
 /* The popup */
