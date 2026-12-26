@@ -44,7 +44,7 @@ window.SITE = {
 
   // The text at the top. Each line in quotes is its own paragraph.
   intro: [
-    "Things I've made with Claude, all in one place: games, interactive projects and study pages.",
+    "Things I've made, all in one place: games, interactive projects and study pages.",
     "Pick a tab, then click any card to see what it is and open it. Everything works on computers and phones."
   ],
 
