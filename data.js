@@ -208,7 +208,7 @@ window.SITE = {
       made: "The class verb list, exam vocab sheet and class notes."
     },
     {
-      id: "calc-units-1-6", name: "AP Calc BC Units 1–6 Review", tab: "study", subject: "calc",
+      id: "calc-units-1-6", name: "AP Calc Units 1-6 (AB & BC)", tab: "study", subject: "calc",
       screenshot: "calc-units-1-6.jpg",
       link: "https://claude.ai/artifact/Jcm9Epn5goHGh8kgRvbjPA",
       course: "AP Calculus BC",
