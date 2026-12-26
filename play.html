@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connor's Creations</title>
+<!-- Shows a project from projects/ with a small link back to the site above it.
+     The project's own file is never changed. -->
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; flex-direction: column; height: 100dvh; background: #111; font: 14px/1.3 system-ui, sans-serif; }
+  .bar { flex: none; display: flex; gap: 16px; align-items: center; padding: 0 12px; color: #ddd; }
+  .bar a { color: #fff; padding: 8px 0; }
+  #note { display: none; }
+  @media (max-width: 700px) { #note { display: inline; } }
+  iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+</style>
+</head>
+<body>
+<div class="bar"><a id="back" href="./">&larr; Connor's Creations</a><span id="note"></span></div>
+<script src="data.js"></script>
+<script>
+  const p = SITE.projects.find(p => p.id === new URLSearchParams(location.search).get('p'));
+  if (!p || !p.file) location.replace('./');
+  else {
+    document.title = p.name + ' | ' + SITE.title;
+    document.getElementById('back').textContent = '\u2190 ' + SITE.title;
+    document.getElementById('back').href = './#/' + p.tab;
+    document.getElementById('note').textContent = p.note || '';
+    const f = document.createElement('iframe');
+    f.title = p.name;
+    f.allow = 'fullscreen; autoplay';
+    f.onload = () => f.contentWindow.focus();   // so the keyboard works right away
+    f.src = 'projects/' + p.file;
+    document.body.append(f);
+  }
+</script>
+</body>
+</html>

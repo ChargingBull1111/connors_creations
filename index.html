@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connor's Creations</title>
+<meta name="description" content="Things Connor has made with Claude: games, interactive projects and study pages.">
+<!-- The picture and text people see when you send the link. If the site's address changes, change it in these lines. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Connor's Creations">
+<meta property="og:description" content="Games, interactive projects and study pages I've made with Claude.">
+<meta property="og:url" content="https://chargingbull1111.github.io/">
+<meta property="og:image" content="https://chargingbull1111.github.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f4f39">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23d8f03a'/%3E%3Cpath d='M6 5q8 11 0 22M26 5q-8 11 0 22' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Saira:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <h1 id="title"></h1>
+  <div id="intro"></div>
+</header>
+<nav class="tabs" id="tabs" aria-label="Sections"></nav>
+<main>
+  <nav class="subjects" id="subjects" aria-label="Subjects"></nav>
+  <div class="grid" id="grid"></div>
+</main>
+<footer id="forms"></footer>
+
+<dialog id="popup" aria-labelledby="p-name">
+  <div class="sheet">
+    <button class="x" id="p-close" autofocus aria-label="Close">&times;</button>
+    <img id="p-shot" alt="">
+    <div class="body">
+      <div class="head">
+        <span class="tags"><span class="tag gold" id="p-badge"></span><span class="tag" id="p-tag"></span></span>
+        <h2 id="p-name"></h2>
+      </div>
+      <div class="details" id="p-details" tabindex="0" role="group" aria-labelledby="p-name"></div>
+    </div>
+    <div class="actions">
+      <a class="open" id="p-open"></a>
+      <button class="copy" id="p-copy" type="button">Copy link</button>
+    </div>
+  </div>
+</dialog>
+
+<noscript>This site needs JavaScript turned on.</noscript>
+<script src="data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/bounce.js"></script>
+</body>
+</html>

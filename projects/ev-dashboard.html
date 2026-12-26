@@ -1,0 +1,621 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When Do Electric Cars Become More Sustainable Than Gas Powered Cars?</title>
+<style>
+:root{
+  --ink:#111619; --dim:#5d6771; --hair:#d6dbe1; --paper:#fbfaf8; --panel:#fff;
+  --ev:#15695c; --evsoft:#dbebe7;
+  --gas:#8f3f27; --gassoft:#f2ded5;
+  --grid:#e9ebee; --focus:#15695c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
+.wrap{max-width:1160px;margin:0 auto;padding:30px 22px 70px}
+h1{font:600 30px/1.12 ui-serif,Georgia,"Times New Roman",serif;margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--dim);font-size:13.5px;margin:0 0 24px;max-width:66ch}
+h2{font:600 15px/1.3 ui-sans-serif,system-ui;margin:30px 0 4px}
+.h2note{color:var(--dim);font-size:12.5px;margin:0 0 10px}
+.bar{display:flex;flex-wrap:wrap;gap:14px 16px;align-items:start;
+  padding:14px 16px;border:1px solid var(--hair);border-radius:10px;background:var(--panel);margin-bottom:20px}
+label{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:4px;font-weight:600}
+/* Anything explainable gets a dotted underline cue and the default arrow cursor. */
+[data-tip]{cursor:default}
+label[data-tip],th[data-tip]{text-decoration:underline dotted var(--hair);text-underline-offset:3px}
+label[data-tip]:hover,th[data-tip]:hover{text-decoration-color:var(--dim)}
+.card[data-tip]{cursor:default}
+/* Single floating tooltip element, positioned in JS so it never covers its trigger. */
+#tt{position:fixed;z-index:99;max-width:320px;background:var(--ink);color:#fff;
+  border-radius:7px;padding:8px 11px;font:400 12.5px/1.5 ui-sans-serif,system-ui;
+  letter-spacing:0;text-transform:none;pointer-events:none;opacity:0;
+  transition:opacity .12s;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+#tt.on{opacity:1}
+#tt b{display:block;color:#fff;font-weight:600;margin-bottom:3px}
+#tt .fx{display:block;margin-top:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:11.5px;color:#a8d5cb}
+select,input,button{font:inherit;padding:6px 9px;border:1px solid var(--hair);border-radius:6px;background:#fff;color:var(--ink)}
+select{min-width:196px}
+input[type=number]{width:94px}
+button{cursor:pointer}
+button:hover{background:#f1f3f5}
+#reset{white-space:nowrap;color:var(--dim)}
+#reset:hover{color:var(--ink);border-color:var(--dim)}
+#reset.done{color:var(--ev);border-color:var(--ev);background:var(--evsoft)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.chk{display:flex;align-items:center;gap:7px;font-size:13px;padding-bottom:6px}
+.chk input{width:auto;padding:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:12px;margin:18px 0 22px}
+.card{border:1px solid var(--hair);border-radius:10px;padding:12px 14px;background:var(--panel)}
+.card .k{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:600}
+.card .v{font:600 26px/1.2 ui-serif,Georgia,serif;margin-top:3px;letter-spacing:-.02em}
+.card .u{font-size:12px;color:var(--dim)}
+.panel{border:1px solid var(--hair);border-radius:10px;background:var(--panel);padding:14px 14px 10px}
+svg{display:block;width:100%;height:auto}
+#chart{cursor:crosshair;touch-action:none}
+.axis{font-size:11px;fill:var(--dim)}
+.axlab{font-size:11.5px;fill:var(--dim);font-weight:600;letter-spacing:.03em}
+.gl{stroke:var(--grid);stroke-width:1}
+.zoombar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:12.5px;color:var(--dim)}
+.zoombar button{padding:4px 10px;font-size:12.5px}
+.legend{display:flex;gap:18px;font-size:12.5px;color:var(--dim);margin:10px 2px 2px;flex-wrap:wrap}
+.sw{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+#map{position:relative}
+#map path{cursor:pointer;transition:opacity .12s}
+#map path:hover{opacity:.78}
+.scalebar{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:11.5px;color:var(--dim)}
+.ramp{flex:1;height:9px;margin:0 12px;border-radius:5px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:6px;
+  padding:5px 9px;font-size:12px;opacity:0;transition:opacity .1s;white-space:nowrap;z-index:5}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+th,td{padding:7px 9px;text-align:right;border-bottom:1px solid var(--grid)}
+th{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:600;
+  cursor:pointer;user-select:none;white-space:nowrap;position:sticky;top:0;background:var(--panel)}
+th:hover{color:var(--ink)}
+th.act{color:var(--ink)}
+th .ar{opacity:.45;font-size:9px;margin-left:3px}
+th.act .ar{opacity:1}
+th:first-child,td:first-child{text-align:left}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#f2f4f6}
+tbody tr.on{background:var(--evsoft)}
+.tscroll{max-height:460px;overflow:auto;border:1px solid var(--hair);border-radius:10px;background:var(--panel);padding:0 14px 8px}
+details{margin-top:28px;border-top:1px solid var(--hair);padding-top:14px}
+summary{cursor:pointer;font-weight:600;font-size:13.5px}
+.note{font-size:12.8px;color:var(--dim);line-height:1.68;max-width:78ch}
+.note code{background:#eef0f2;padding:1px 5px;border-radius:4px;font-size:12px}
+.note b{color:var(--ink)}
+.srcs{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px;max-width:78ch}
+.srcs th{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);
+  text-align:left;font-weight:600;border-bottom:1px solid var(--hair);padding:6px 10px 6px 0;
+  position:static;background:none;cursor:default}
+.srcs td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--grid);
+  color:var(--dim);line-height:1.5}
+.srcs td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+.srcs td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+.srcs a{color:var(--ev);text-decoration:none;border-bottom:1px solid var(--evsoft)}
+.srcs a:hover{border-bottom-color:var(--ev)}
+.srcs td.pending{color:var(--gas)}
+.corrob{display:block;margin-top:7px;padding-top:6px;border-top:1px dotted var(--hair);
+  font-size:11.8px;line-height:1.55;color:var(--dim)}
+.corrob b{color:var(--ink);font-weight:600}
+.warn{border-left:3px solid var(--gas);background:var(--gassoft);padding:10px 13px;border-radius:0 7px 7px 0;
+  font-size:12.8px;line-height:1.6;margin:14px 0;color:#4a2718}
+@media (max-width:640px){h1{font-size:24px} .wrap{padding:22px 15px 50px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="wrap">
+<h1>When Do Electric Cars Become More Sustainable Than Gas Powered Cars?</h1>
+<p class="sub">An EV leaves the factory with a bigger carbon debt than a gasoline car, then pays it down every mile. How fast depends almost entirely on the renewability of the electricity it's charged with — and that varies by a factor of 38 across the United States.</p>
+
+<div class="bar">
+  <div><label for="st" data-tip="<b>State</b>The state whose electricity grid charges the EV. Also selectable from the map or the table below.">State</label><select id="st"></select></div>
+  <div><label for="ekwh" data-tip="<b>EV kWh / mile</b>Energy drawn from the battery per mile driven, before charging losses are added. Higher for larger vehicles and in cold weather.">EV kWh / mile</label><input id="ekwh" type="number" step="0.005" value="0.39"></div>
+  <div><label for="loss" data-tip="<b>Charge + T&amp;D loss</b>Energy lost between the power plant and the battery: charger and onboard conversion losses, plus grid transmission and distribution.<span class='fx'>kWh from grid = kWh at battery / (1 - loss)</span>">Charge + T&amp;D loss %</label><input id="loss" type="number" step="0.5" value="21"></div>
+  <div><label for="mpg" data-tip="<b>Gas MPG</b>Miles per gallon for the gasoline car. 22.2 is the national average.">Gas MPG</label><input id="mpg" type="number" step="0.1" value="22.2"></div>
+  <div><label for="up" data-tip="<b>Fuel upstream multiplier</b>Covers emissions from extracting, refining, and transporting gasoline before it reaches the pump. Set to 1.00 for a tailpipe-only comparison.">Fuel upstream &times;</label><input id="up" type="number" step="0.01" value="1.25"></div>
+  <div><label for="pev" data-tip="<b>EV build</b>One-time CO&#8322;e from manufacturing the electric car, including its battery pack. This sets where the green line starts at zero miles.">EV build (kg)</label><input id="pev" type="number" step="100" value="12000"></div>
+  <div><label for="pgas" data-tip="<b>Gas build</b>One-time CO&#8322;e from manufacturing the gasoline car. This sets where the rust-coloured line starts at zero miles.">Gas build (kg)</label><input id="pgas" type="number" step="100" value="8000"></div>
+  <div><label data-tip="<b>Reset inputs</b>Restores every parameter to its sourced starting value. The selected state and your zoom are left alone.">&nbsp;</label><button id="reset" type="button">Reset inputs</button></div>
+</div>
+
+<div class="cards" id="cards"></div>
+
+<div class="panel">
+  <div class="zoombar">
+    <button id="zout">Reset zoom</button>
+    <button id="zbe">Zoom to breakeven</button>
+    <span id="zlab"></span>
+    <span style="margin-left:auto">Scroll to zoom &middot; drag to pan &middot; shift-drag a box</span>
+  </div>
+  <svg id="chart" viewBox="0 0 900 470" role="img" aria-label="Cumulative emissions versus miles driven"></svg>
+  <div class="legend">
+    <span><span class="sw" style="background:var(--ev)"></span>Electric &mdash; cumulative kg CO&#8322;e</span>
+    <span><span class="sw" style="background:var(--gas)"></span>Gasoline &mdash; cumulative kg CO&#8322;e</span>
+    <span><span class="sw" style="background:transparent;border-top:2px dashed var(--ink);height:0"></span>Breakeven</span>
+  </div>
+</div>
+
+<h2>Power Grid Carbon Intensity by State</h2>
+<p class="h2note">Click any state to load it.</p>
+<div class="panel">
+  <div id="map"></div>
+  <div class="scalebar">
+    <span>24 kg/MWh &middot; Vermont</span>
+    <div class="ramp" style="background:linear-gradient(to right,#f7f7d4,#ffe08a,#f9a03f,#dd4b2c,#7d1128)"></div>
+    <span>893 kg/MWh &middot; West Virginia</span>
+  </div>
+</div>
+
+<h2>All State Data</h2>
+<p class="h2note">Click a column heading to sort, or hover one to see what it means. Click a row to load that state.</p>
+<div class="tscroll">
+<table id="tbl"><thead><tr>
+  <th data-k="name" data-tip="<b>State</b>U.S. state, district, or territory. Click any row to load it into the chart above.">State<span class="ar">&#9662;</span></th>
+  <th data-k="grid" data-tip="<b>Grid g/kWh</b>Grams of CO&#8322;e released per kilowatt-hour generated on that state's grid.<span class='fx'>lb/MWh &times; 453.592 / 1000</span>">Grid g/kWh<span class="ar">&#9662;</span></th>
+  <th data-k="mpg" data-tip="<b>MPG</b>Miles per gallon for the gasoline car. 22.2 is the national average.">MPG<span class="ar">&#9662;</span></th>
+  <th data-k="ev" data-tip="<b>EV g/mi</b>Grams of CO&#8322;e per mile driven in the EV. Driving only &mdash; excludes manufacturing.<span class='fx'>grid g/kWh &times; kWh per mile</span>">EV g/mi<span class="ar">&#9662;</span></th>
+  <th data-k="gas" data-tip="<b>Gas g/mi</b>Grams of CO&#8322;e per mile driven in the gasoline car, including upstream fuel emissions.<span class='fx'>8887 / MPG &times; upstream</span>">Gas g/mi<span class="ar">&#9662;</span></th>
+  <th data-k="save" data-tip="<b>Saved g/mi</b>Emissions avoided per mile by driving the EV instead. The larger this is, the faster the EV repays its build debt.<span class='fx'>gas g/mi - EV g/mi</span>">Saved g/mi<span class="ar">&#9662;</span></th>
+  <th data-k="be" data-tip="<b>Breakeven mi</b>Miles needed before the EV's per-mile savings repay its larger manufacturing footprint &mdash; where the two lines cross.<span class='fx'>(EV build - gas build) / saved per mile</span>">Breakeven mi<span class="ar">&#9662;</span></th>
+</tr></thead><tbody></tbody></table>
+</div>
+
+<details>
+<summary>Method, assumptions, and sources</summary>
+<div class="warn">
+<b>Why MPG is held constant across states.</b> This dashboard's question is how much of the EV-vs-gasoline breakeven is driven by <i>grid intensity</i>. Letting fuel economy vary by state would introduce a second moving variable &mdash; regional vehicle mix, Wyoming's trucks against DC's sedans &mdash; and the spread in breakeven mileage would no longer be attributable to the grid. A per-state on-road series was computed and rejected: FHWA's MF-21 records where fuel was <i>sold</i> while VM-2 records where miles were <i>driven</i>, and those diverge sharply wherever commuters or freight cross state lines, producing values like 38 mpg for DC and 30 mpg for Wyoming. Nationally those flows cancel, so the aggregate figure is sound while the state-level ones are not. Edit the <b>Gas MPG</b> box to model a specific vehicle instead.
+</div>
+<p class="note">
+<b>National on-road MPG derivation.</b> <code>mpg = (VM-2 total VMT &times; 0.8867) / MF-21 column 1</code>. MF-21 column 1 is private-and-commercial <i>highway</i> gasoline, which excludes special fuels (diesel, propane), non-highway gasoline (boats, lawn equipment, farm and construction use &mdash; roughly a fifth of all gasoline sold), and government fleets. The 0.8867 factor is light-duty VMT as a share of all VMT from VM-1, applied because heavy trucks' miles appear in VM-2 while their diesel is already out of the numerator. The result, 22.2 mpg, is calculated directly from FHWA Highway Statistics 2023 rather than estimated, and is consistent with EIA's implied-fleet-MPG method and BTS Table 4-23. It reproduces FHWA's own published all-light-duty figure of 22.6 to within 2%. On-road figures run well below window-sticker ratings because they reflect real driving &mdash; cold starts, traffic, terrain, and vehicle age. EPA's Automotive Trends Report puts <i>new</i> vehicles at 27.2 mpg (25.6 excluding BEVs and PHEVs); a whole-fleet figure sits below that because the fleet includes vehicles built over the previous two decades.<br><br>
+<b>Grid intensity.</b> Total output CO&#8322;e in lb/MWh at the generator. <code>g/kWh = lb/MWh &times; 453.592 / 1000</code>. This is an <b>average</b> rate &mdash; it attributes emissions to existing charging rather than modeling which plant ramps up when a new EV plugs in. For the marginal question, WattTime publishes marginal rates.<br><br>
+<b>Energy per mile.</b> <code>kWh from generation = (kWh/mi at battery) / (1 - loss)</code>. At 0.39 kWh/mi and 21% loss, that's 0.494 kWh drawn from generation per mile. The 21% covers charging and onboard conversion losses plus roughly 5% transmission and distribution.<br><br>
+<b>Gasoline.</b> <code>g/mi = 8887 / MPG &times; upstream</code>. 8887 g CO&#8322; per gallon is EPA's tailpipe figure. The 1.25&times; multiplier covers extraction, refining, and distribution &mdash; set it to 1.00 for a tailpipe-only comparison.<br><br>
+<b>Manufacturing.</b> The y-intercepts. Defaults are 12 t CO&#8322;e for a mid-size electric car including its battery pack and 8 t for a comparable gasoline car, following ICCT's July 2025 lifecycle analysis. Pack size, cell chemistry, and the grid where cells were produced all move the EV figure substantially, so adjust both boxes when comparing specific vehicles.<br><br>
+<b>Breakeven.</b> <code>(EV build - gas build) / (gas g/mi - EV g/mi)</code>. Both lines are linear, so they cross exactly once.<br><br>
+<b>Known simplifications.</b> Grid held constant &mdash; real grids decarbonize over a vehicle's life, which favors the EV and makes these breakevens conservative. Battery replacement and end-of-life excluded. No cold-weather efficiency penalty, which matters in the northern states. Average rather than marginal grid rates.<br><br>
+</p>
+<h3 style="font:600 13px/1.3 ui-sans-serif,system-ui;margin:20px 0 8px;color:var(--ink)">Sources by parameter</h3>
+<table class="srcs">
+<tr><th>Parameter</th><th>Value</th><th>Source</th></tr>
+<tr>
+  <td>Grid carbon intensity</td><td>by state</td>
+  <td>EPA eGRID2023, Table 3 (state output emission rates)<br>
+      <a href="https://www.epa.gov/egrid" target="_blank" rel="noopener">epa.gov/egrid</a></td>
+</tr>
+<tr>
+  <td>EV kWh / mile</td><td>0.39</td>
+  <td><a href="https://www.epa.gov/greenvehicles/comparison-your-car-vs-electric-vehicle" target="_blank" rel="noopener">EPA &mdash; Comparison of Your Car vs. Electric Vehicle</a></td>
+</tr>
+<tr>
+  <td>Charge + T&amp;D loss</td><td>21%</td>
+  <td>Apostolaki-Iosifidou, Codani &amp; Kempton, measured charging and discharging losses<br>
+      <a href="https://www.osti.gov/pages/biblio/1350779-measurement-power-loss-during-electric-vehicle-charging-discharging" target="_blank" rel="noopener">OSTI 1350779</a> &middot;
+      <a href="https://www.researchgate.net/publication/314301528_Measurement_of_power_loss_during_electric_vehicle_charging_and_discharging" target="_blank" rel="noopener">ResearchGate 314301528</a></td>
+</tr>
+<tr>
+  <td>Gasoline tailpipe CO&#8322;</td><td>8,887 g/gal</td>
+  <td><a href="https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle" target="_blank" rel="noopener">EPA &mdash; GHG Emissions from a Typical Passenger Vehicle</a></td>
+</tr>
+<tr>
+  <td>Fuel upstream multiplier</td><td>1.25</td>
+  <td><a href="https://www.epa.gov/greenvehicles/comparison-your-car-vs-electric-vehicle" target="_blank" rel="noopener">EPA &mdash; Comparison of Your Car vs. Electric Vehicle</a></td>
+</tr>
+<tr>
+  <td>National on-road MPG</td><td>22.2</td>
+  <td>Calculated from FHWA Highway Statistics 2023, tables MF-21, VM-1, VM-2<br>
+      <a href="https://www.fhwa.dot.gov/policyinformation/statistics/2023/" target="_blank" rel="noopener">fhwa.dot.gov/policyinformation/statistics/2023</a>
+      <span class="corrob"><b>Consistent with:</b>
+      <a href="https://www.eia.gov/todayinenergy/detail.php?id=67426" target="_blank" rel="noopener">EIA implied fleet fuel economy</a>
+      &mdash; same VMT&nbsp;&divide;&nbsp;gallons method, applied nationally &middot;
+      <a href="https://www.bts.gov/content/average-fuel-efficiency-us-light-duty-vehicles" target="_blank" rel="noopener">BTS Table&nbsp;4-23</a>
+      &mdash; light-duty fleet fuel efficiency, derived from the same FHWA VM-1 table &middot;
+      <a href="https://www.epa.gov/system/files/documents/2026-02/420s26001.pdf" target="_blank" rel="noopener">EPA Automotive Trends 2025</a>
+      &mdash; measures <i>new</i> vehicles (27.2&nbsp;mpg, or 25.6 excluding BEVs and PHEVs), which sits above a whole-fleet figure as expected</span></td>
+</tr>
+<tr>
+  <td>EV / gasoline build</td><td>12,000 / 8,000 kg</td>
+  <td>ICCT &mdash; <i>Why EVs are already much greener than combustion engine vehicles</i> (July 2025)<br>
+      <a href="https://theicct.org/why-evs-are-already-much-greener-than-combustion-engine-vehicles-jul25/" target="_blank" rel="noopener">theicct.org &mdash; July 2025 analysis</a></td>
+</tr>
+</table>
+
+</details>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+// code, name, grid g/kWh
+const DATA=[["VT","Vermont",23.7],["WA","Washington",120.9],["NH","New Hampshire",125.3],["ID","Idaho",142.4],["ME","Maine",143.7],["SD","South Dakota",152.2],["OR","Oregon",165.5],["CA","California",179.1],["DC","District of Columbia",179.2],["NY","New York",211.7],["NJ","New Jersey",213.3],["IL","Illinois",215.2],["MD","Maryland",236.9],["VA","Virginia",244.8],["CT","Connecticut",245.2],["SC","South Carolina",254.2],["NC","North Carolina",284.1],["IA","Iowa",287.6],["NV","Nevada",292.0],["PA","Pennsylvania",293.9],["OK","Oklahoma",294.3],["TN","Tennessee",299.9],["AZ","Arizona",312.6],["DE","Delaware",319.4],["AL","Alabama",323.9],["GA","Georgia",325.4],["KS","Kansas",332.6],["MN","Minnesota",341.3],["LA","Louisiana",346.1],["US","U.S. Average",349.7],["TX","Texas",349.8],["NM","New Mexico",350.9],["FL","Florida",357.9],["MI","Michigan",361.7],["AK","Alaska",369.4],["MS","Mississippi",375.7],["MA","Massachusetts",376.5],["RI","Rhode Island",381.0],["AR","Arkansas",452.9],["NE","Nebraska",465.3],["MT","Montana",482.6],["OH","Ohio",484.6],["CO","Colorado",494.9],["WI","Wisconsin",527.8],["ND","North Dakota",588.7],["HI","Hawaii",632.6],["UT","Utah",644.7],["MO","Missouri",659.8],["IN","Indiana",664.7],["PR","Puerto Rico",702.4],["KY","Kentucky",792.4],["WY","Wyoming",831.6],["WV","West Virginia",893.1]];
+
+const $=id=>document.getElementById(id);
+const sel=$('st'), tb=document.querySelector('#tbl tbody');
+// U.S. Average pinned to the top, everything else alphabetical below it.
+(function(){
+  const us=DATA.find(d=>d[0]==='US');
+  const rest=DATA.filter(d=>d[0]!=='US').sort((a,b)=>a[1].localeCompare(b[1]));
+  [us].concat(rest).forEach(d=>{
+    if(!d) return;
+    const o=document.createElement('option');o.value=d[0];o.textContent=d[1];sel.appendChild(o);
+  });
+})();
+sel.value='IN';
+
+let sortKey='ev', sortDir=1, view=null;
+
+// Snapshot the starting values straight from the markup, before anything can change
+// them. Reading them from the DOM rather than hardcoding a second copy means the
+// reset button can never drift out of sync with the documented defaults.
+const DEFAULTS=(function(){
+  const d={};
+  ['ekwh','loss','mpg','up','pev','pgas'].forEach(function(id){ d[id]=$(id).value; });
+  return d;
+})();
+// Read a numeric input, falling back to a default when the box is blank or
+// non-numeric so a half-typed value never propagates NaN through the model.
+function num(id,dflt){ const v=parseFloat($(id).value); return isFinite(v)?v:dflt; }
+const P=()=>({ek:num('ekwh',0.39),loss:num('loss',21)/100,mpg:num('mpg',22.2),
+  up:num('up',1.25),pev:num('pev',12000),pgas:num('pgas',8000)});
+const fmt=n=>Math.round(n).toLocaleString();
+const row=()=>DATA.find(d=>d[0]===sel.value);
+
+// Core model. Returns per-mile emissions for both vehicles plus the crossing point.
+//   status: 'ok'      lines cross at be miles
+//           'never'   EV emits >= gasoline per mile, so they never cross
+//           'always'  EV build <= gas build, so the EV is cleaner from mile zero
+//           'invalid' inputs out of range (loss >= 100%, mpg <= 0, negative values)
+function calc(d,p){
+  const denom=1-p.loss;
+  const mpg=p.mpg;
+  if(!(denom>0)||!(mpg>0)||!(p.up>=0)||!(p.ek>=0))
+    return {ev:NaN,gas:NaN,save:NaN,be:null,mpg:mpg,status:'invalid'};
+  const ev=d[2]*(p.ek/denom);
+  const gas=8887/mpg*p.up;
+  const save=gas-ev;
+  const deficit=(p.pev-p.pgas)*1000;
+  // Classify by the lines' *lasting* order, i.e. which car is permanently cleaner:
+  //   save>0  : the EV loses no ground per mile. If it also starts no higher
+  //             (deficit<=0) it is ahead from mile 0 ('always'); otherwise the two
+  //             lines cross exactly once at be>0 ('ok').
+  //   save==0 : parallel lines - whoever starts lower stays lower forever. (In
+  //             practice save never lands exactly on 0 with real inputs.)
+  //   save<0  : the gas car gains every mile and ends up ahead for good, even if the
+  //             EV led early (possible when the EV is cheaper to build but dirtier to
+  //             drive), so there is no lasting breakeven ('never').
+  if(save>0){
+    if(deficit<=0) return {ev,gas,save,be:0,mpg,status:'always'};
+    return {ev,gas,save,be:deficit/save,mpg,status:'ok'};
+  }
+  if(save===0 && deficit<0) return {ev,gas,save,be:0,mpg,status:'always'};
+  return {ev,gas,save,be:null,mpg,status:'never'};
+}
+
+/* ---------- CHART ---------- */
+const W=900,H=470,L=78,R=24,T=24,B=54, pw=W-L-R, ph=H-T-B;
+let sx={x0:0,x1:150000};
+
+function autoDomain(p){
+  const c=calc(row(),p);
+  // Frame around the crossing point when there is one; otherwise show a wide default.
+  const hi=(c.status==='ok'&&c.be>0)?Math.max(c.be*2.2,60000):150000;
+  return [0,Math.min(Math.max(hi,40000),400000)];
+}
+function niceStep(span,n){
+  const raw=span/n,m=Math.pow(10,Math.floor(Math.log10(raw))),r=raw/m;
+  return (r>=7.5?10:r>=3.5?5:r>=1.5?2:1)*m;
+}
+
+function drawChart(){
+  const p=P(), d=row(), c=calc(d,p);
+  if(c.status==='invalid'){
+    // Don't attempt geometry with NaN - draw an empty frame and say why.
+    $('chart').innerHTML=
+      '<rect x="'+L+'" y="'+T+'" width="'+pw+'" height="'+ph+'" fill="none" stroke="var(--hair)"/>'+
+      '<text class="axlab" x="'+(L+pw/2)+'" y="'+(T+ph/2)+'" text-anchor="middle" fill="var(--gas)">'+
+      'Check the inputs \u2014 loss must be under 100% and MPG above zero.</text>';
+    $('zlab').textContent='';
+    return;
+  }
+  const dom=view||autoDomain(p);
+  const x0=dom[0], x1=dom[1];
+  const yAt=(b,slope,x)=>b+slope*x/1000;
+  const ys=[yAt(p.pgas,c.gas,x0),yAt(p.pgas,c.gas,x1),yAt(p.pev,c.ev,x0),yAt(p.pev,c.ev,x1)];
+  let y0=Math.min.apply(null,ys), y1=Math.max.apply(null,ys);
+  const pad=(y1-y0)*0.08||1;
+  const Y0=Math.max(0,y0-pad), Y1=y1+pad;
+  const X=v=>L+(v-x0)/(x1-x0)*pw, Y=v=>T+ph-(v-Y0)/(Y1-Y0)*ph;
+  sx={x0:x0,x1:x1};
+
+  let s='';
+  const ystep=niceStep(Y1-Y0,5);
+  for(let v=Math.ceil(Y0/ystep)*ystep;v<=Y1;v+=ystep){
+    s+='<line class="gl" x1="'+L+'" y1="'+Y(v).toFixed(1)+'" x2="'+(W-R)+'" y2="'+Y(v).toFixed(1)+'"/>';
+    s+='<text class="axis" x="'+(L-9)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end">'+fmt(v)+'</text>';
+  }
+  const big=(x1-x0)>20000;
+  const xstep=niceStep(x1-x0,6);
+  for(let v=Math.ceil(x0/xstep)*xstep;v<=x1;v+=xstep){
+    s+='<line class="gl" x1="'+X(v).toFixed(1)+'" y1="'+T+'" x2="'+X(v).toFixed(1)+'" y2="'+(T+ph)+'"/>';
+    const lab=big?(v/1000).toFixed(0)+'k':fmt(v);
+    s+='<text class="axis" x="'+X(v).toFixed(1)+'" y="'+(T+ph+19)+'" text-anchor="middle">'+lab+'</text>';
+  }
+  s+='<clipPath id="cp"><rect x="'+L+'" y="'+T+'" width="'+pw+'" height="'+ph+'"/></clipPath><g clip-path="url(#cp)">';
+  const gA=yAt(p.pgas,c.gas,x0), gB=yAt(p.pgas,c.gas,x1);
+  const eA=yAt(p.pev,c.ev,x0),  eB=yAt(p.pev,c.ev,x1);
+  s+='<path d="M'+X(x0)+','+Y(gA)+' L'+X(x1)+','+Y(gB)+' L'+X(x1)+','+Y(eB)+' L'+X(x0)+','+Y(eA)+' Z" fill="var(--evsoft)" opacity=".5"/>';
+  s+='<line x1="'+X(x0)+'" y1="'+Y(gA)+'" x2="'+X(x1)+'" y2="'+Y(gB)+'" stroke="var(--gas)" stroke-width="2.6"/>';
+  s+='<line x1="'+X(x0)+'" y1="'+Y(eA)+'" x2="'+X(x1)+'" y2="'+Y(eB)+'" stroke="var(--ev)" stroke-width="2.6"/>';
+  if(x0<=0){
+    s+='<circle cx="'+X(0)+'" cy="'+Y(p.pgas)+'" r="4.6" fill="var(--gas)"/>';
+    s+='<circle cx="'+X(0)+'" cy="'+Y(p.pev)+'" r="4.6" fill="var(--ev)"/>';
+  }
+  if(c.status==='ok'&&c.be>=x0&&c.be<=x1){
+    const by=yAt(p.pev,c.ev,c.be);
+    s+='<line x1="'+X(c.be)+'" y1="'+T+'" x2="'+X(c.be)+'" y2="'+(T+ph)+'" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="5 4"/>';
+    s+='<circle cx="'+X(c.be)+'" cy="'+Y(by)+'" r="6.5" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.2"/>';
+    const right=(c.be-x0)/(x1-x0)>0.7;
+    s+='<text class="axlab" x="'+(X(c.be)+(right?-11:11))+'" y="'+(T+16)+'" text-anchor="'+(right?'end':'start')+'" fill="var(--ink)">'+fmt(c.be)+' mi</text>';
+  }
+  s+='</g>';
+  s+='<rect x="'+L+'" y="'+T+'" width="'+pw+'" height="'+ph+'" fill="none" stroke="var(--hair)"/>';
+  s+='<text class="axlab" x="'+(L+pw/2)+'" y="'+(H-10)+'" text-anchor="middle">Miles driven'+(big?' (thousands)':'')+'</text>';
+  s+='<text class="axlab" transform="translate(18,'+(T+ph/2)+') rotate(-90)" text-anchor="middle">Cumulative kg CO\u2082e</text>';
+  s+='<rect id="sbox" x="0" y="0" width="0" height="0" fill="var(--ev)" opacity=".14" stroke="var(--ev)" stroke-dasharray="3 3"/>';
+  $('chart').innerHTML=s;
+  $('zlab').textContent = view ? (fmt(x0)+'\u2013'+fmt(x1)+' mi') : 'full range';
+}
+
+/* zoom + pan */
+const ch=$('chart');
+function toMiles(clientX){
+  const r=ch.getBoundingClientRect();
+  const px=(clientX-r.left)/r.width*W;
+  return sx.x0+((px-L)/pw)*(sx.x1-sx.x0);
+}
+ch.addEventListener('wheel',function(e){
+  e.preventDefault();
+  const dom=view||autoDomain(P());
+  const a=dom[0], b=dom[1], m=toMiles(e.clientX);
+  const k=e.deltaY>0?1.16:1/1.16;
+  let na=m-(m-a)*k, nb=m+(b-m)*k;
+  if(na<0) na=0;
+  if(nb-na<200) return;
+  if(nb>1000000) nb=1000000;
+  view=[na,nb]; drawChart();
+},{passive:false});
+
+let drag=null;
+ch.addEventListener('pointerdown',function(e){
+  const dom=view||autoDomain(P());
+  drag={x:e.clientX,dom:[dom[0],dom[1]],box:e.shiftKey,m0:toMiles(e.clientX)};
+  ch.setPointerCapture(e.pointerId);
+});
+ch.addEventListener('pointermove',function(e){
+  if(!drag) return;
+  if(drag.box){
+    const r=ch.getBoundingClientRect();
+    const p0=L+(drag.m0-sx.x0)/(sx.x1-sx.x0)*pw;
+    const p1=(e.clientX-r.left)/r.width*W;
+    const bx=$('sbox');
+    if(bx){bx.setAttribute('x',Math.min(p0,p1));bx.setAttribute('y',T);
+      bx.setAttribute('width',Math.abs(p1-p0));bx.setAttribute('height',ph);}
+  }else{
+    const r=ch.getBoundingClientRect();
+    const dmi=(e.clientX-drag.x)/r.width*W/pw*(drag.dom[1]-drag.dom[0]);
+    let a=drag.dom[0]-dmi, b=drag.dom[1]-dmi;
+    if(a<0){b-=a;a=0;}
+    view=[a,b]; drawChart();
+  }
+});
+ch.addEventListener('pointerup',function(e){
+  if(drag&&drag.box){
+    const m1=toMiles(e.clientX);
+    const a=Math.min(drag.m0,m1), b=Math.max(drag.m0,m1);
+    if(b-a>200) view=[Math.max(0,a),b];
+    drawChart();
+  }
+  drag=null;
+});
+$('zout').onclick=function(){view=null;drawChart();};
+$('zbe').onclick=function(){
+  const c=calc(row(),P());
+  if(c.status==='ok'&&c.be>0){view=[Math.max(0,c.be*0.55),c.be*1.45];drawChart();}
+};
+
+/* ---------- CARDS ---------- */
+function drawCards(){
+  const p=P(), d=row(), c=calc(d,p);
+  const bad=c.status==='invalid';
+  const n=(v,dp)=>bad?'\u2014':v.toFixed(dp);
+  const beVal = bad ? '\u2014'
+              : c.status==='always' ? 'from mile 0'
+              : c.status==='never'  ? 'never'
+              : fmt(c.be);
+  const beTip = bad
+      ? '<b>Breakeven</b>Check the inputs \u2014 loss must be under 100% and MPG above zero.'
+    : c.status==='always'
+      ? '<b>Breakeven</b>The EV is built with no more CO\u2082e than the gasoline car, so it starts ahead and stays ahead. There is no debt to repay.'
+    : c.status==='never'
+      ? '<b>Breakeven</b>With these settings the EV emits as much or more CO\u2082e per mile than the gasoline car, so it never ends up permanently cleaner \u2014 there is no lasting breakeven.'
+      : '<b>Breakeven</b>Miles before the EV\u2019s savings repay its larger manufacturing footprint \u2014 where the two lines cross.<span class="fx">('+fmt(p.pev)+' \u2212 '+fmt(p.pgas)+') \u00d7 1000 / '+c.save.toFixed(1)+'</span>';
+  const items=[
+    ['Grid intensity',d[2].toFixed(1),'g CO\u2082e / kWh',
+     '<b>Grid intensity</b>Grams of CO\u2082e released per kilowatt-hour generated on '+d[1]+
+     '\u2019s grid. This is the single biggest driver of how clean the EV is.'],
+    ['EV driving',n(c.ev,1),'g CO\u2082e / mile',
+     '<b>EV driving</b>Emissions per mile from charging, excluding manufacturing. This is the slope of the green line.'+
+     (bad?'':'<span class="fx">'+d[2].toFixed(1)+' g/kWh \u00d7 '+(p.ek/(1-p.loss)).toFixed(4)+' kWh/mi</span>')],
+    ['Gasoline driving',n(c.gas,1),'g CO\u2082e / mile \u00b7 '+(bad?'\u2014':c.mpg.toFixed(1)+' mpg'),
+     '<b>Gasoline driving</b>Emissions per mile from burning fuel, including upstream extraction and refining. This is the slope of the rust-coloured line.'+
+     (bad?'':'<span class="fx">8887 / '+c.mpg.toFixed(1)+' \u00d7 '+p.up+'</span>')],
+    ['Saved per mile',n(c.save,1),'g CO\u2082e / mile',
+     '<b>Saved per mile</b>How much each mile in the EV avoids. A negative figure means the EV is dirtier per mile than the gasoline car.'+
+     (bad?'':'<span class="fx">'+c.gas.toFixed(1)+' \u2212 '+c.ev.toFixed(1)+'</span>')],
+    ['Breakeven',beVal,'miles driven',beTip]
+  ];
+  $('cards').innerHTML=items.map(function(x){
+    return '<div class="card" data-tip="'+x[3].replace(/"/g,'&quot;')+'"><div class="k">'+x[0]+'</div><div class="v">'+x[1]+'</div><div class="u">'+x[2]+'</div></div>';
+  }).join('');
+}
+
+/* ---------- TABLE ---------- */
+const HEAD=document.querySelectorAll('#tbl th');
+HEAD.forEach(function(th){
+  th.onclick=function(){
+    const k=th.dataset.k;
+    if(sortKey===k) sortDir*=-1; else {sortKey=k;sortDir=1;}
+    drawTable();
+  };
+});
+function drawTable(){
+  const p=P();
+  const rows=DATA.map(function(d){return {d:d,c:calc(d,p)};});
+  const val=function(r){
+    const inv=r.c.status==='invalid';
+    return {name:r.d[1],grid:r.d[2],mpg:r.c.mpg,
+      ev:inv?Infinity:r.c.ev, gas:inv?Infinity:r.c.gas, save:inv?-Infinity:r.c.save,
+      be:r.c.status==='always'?0:(r.c.status==='ok'?r.c.be:Infinity)}[sortKey];
+  };
+  rows.sort(function(a,b){
+    const x=val(a),y=val(b);
+    return (typeof x==='string'?x.localeCompare(y):x-y)*sortDir;
+  });
+  HEAD.forEach(function(th){
+    const on=th.dataset.k===sortKey;
+    th.classList.toggle('act',on);
+    th.querySelector('.ar').textContent = on ? (sortDir>0?'\u25B2':'\u25BC') : '\u25BE';
+  });
+  tb.innerHTML=rows.map(function(r){
+    const d=r.d,c=r.c, bad=c.status==='invalid';
+    const n=function(v,dp){return bad?'\u2014':v.toFixed(dp);};
+    const be = bad?'\u2014'
+             : c.status==='always'?'from 0'
+             : c.status==='never' ?'never'
+             : fmt(c.be);
+    return '<tr data-c="'+d[0]+'" class="'+(d[0]===sel.value?'on':'')+'">'+
+      '<td>'+d[1]+'</td><td>'+d[2].toFixed(1)+'</td><td>'+(bad?'\u2014':c.mpg.toFixed(1))+'</td>'+
+      '<td>'+n(c.ev,1)+'</td><td>'+n(c.gas,1)+'</td><td>'+n(c.save,1)+'</td>'+
+      '<td>'+be+'</td></tr>';
+  }).join('');
+  tb.querySelectorAll('tr').forEach(function(tr){
+    tr.onclick=function(){sel.value=tr.dataset.c;view=null;render();};
+  });
+}
+
+/* ---------- MAP ---------- */
+const LB={"Alabama":713.976,"Alaska":814.457,"Arizona":689.104,"Arkansas":998.414,"California":394.769,"Colorado":1091.078,"Connecticut":540.674,"Delaware":704.171,"District of Columbia":395.011,"Florida":789.133,"Georgia":717.445,"Hawaii":1394.68,"Idaho":313.88,"Illinois":474.436,"Indiana":1465.502,"Iowa":634.156,"Kansas":733.284,"Kentucky":1747.004,"Louisiana":763.068,"Maine":316.835,"Maryland":522.207,"Massachusetts":830.101,"Michigan":797.432,"Minnesota":752.329,"Mississippi":828.274,"Missouri":1454.593,"Montana":1063.921,"Nebraska":1025.822,"Nevada":643.859,"New Hampshire":276.222,"New Jersey":470.168,"New Mexico":773.637,"New York":466.616,"North Carolina":626.438,"North Dakota":1297.852,"Ohio":1068.27,"Oklahoma":648.834,"Oregon":364.963,"Pennsylvania":647.871,"Rhode Island":840.004,"South Carolina":560.363,"South Dakota":335.582,"Tennessee":661.166,"Texas":771.179,"Utah":1421.234,"Vermont":52.239,"Virginia":539.599,"Washington":266.585,"West Virginia":1968.869,"Wisconsin":1163.572,"Wyoming":1833.263};
+const NAME2CODE={};
+DATA.forEach(function(d){NAME2CODE[d[1]]=d[0];});
+// Scale is in kg/MWh. Note 1 kg/MWh == 1 g/kWh exactly, so these are the same
+// numbers used in the cards, chart, and table - only the unit label differs.
+// eGRID's native lb/MWh is kept as a secondary tooltip line for traceability.
+const LB2G=453.59237/1000;
+const kgPerMwh=name=>LB[name]!=null?LB[name]*LB2G:null;   // == g/kWh
+const color=d3.scaleLinear().domain([24,181,363,590,893])
+  .range(["#f7f7d4","#ffe08a","#f9a03f","#dd4b2c","#7d1128"]).clamp(true);
+const msvg=d3.select('#map').append('svg').attr('viewBox','-30 8 1000 590').attr('width','100%');
+const tip=d3.select('#map').append('div').attr('class','tip');
+let mapPaths=null;
+d3.json('https://cdn.jsdelivr.net/npm/us-atlas@2/us/states-10m.json').then(function(us){
+  const feats=topojson.feature(us,us.objects.states).features;
+  mapPaths=msvg.selectAll('path').data(feats).join('path')
+    .attr('d',d3.geoPath())
+    .attr('stroke','#fbfaf8').attr('stroke-width',0.9)
+    .attr('fill',function(d){const g=kgPerMwh(d.properties.name);return g!=null?color(g):'#e4e3dd';})
+    .on('mousemove',function(e,d){
+      const g=kgPerMwh(d.properties.name);
+      if(g==null){tip.style('opacity',0);return;}
+      const code=NAME2CODE[d.properties.name];
+      const rec=code?DATA.find(function(x){return x[0]===code;}):null;
+      const c=rec?calc(rec,P()):null;
+      tip.style('opacity',1)
+        .html('<b>'+d.properties.name+'</b> \u00b7 '+g.toFixed(1)+' kg/MWh'+
+              ((c&&c.be>0)?(' \u00b7 breakeven '+fmt(c.be)+' mi'):'')+
+              '<br><span style="opacity:.7">'+fmt(LB[d.properties.name])+' lb/MWh &mdash; eGRID</span>')
+        .style('left',(e.offsetX+14)+'px').style('top',(e.offsetY-8)+'px');
+    })
+    .on('mouseleave',function(){tip.style('opacity',0);})
+    .on('click',function(e,d){
+      const code=NAME2CODE[d.properties.name];
+      if(code){sel.value=code;view=null;render();}
+    });
+  markMap();
+});
+function markMap(){
+  if(!mapPaths) return;
+  const cur=row()[1];
+  mapPaths.attr('stroke',function(d){return d.properties.name===cur?'#111619':'#fbfaf8';})
+          .attr('stroke-width',function(d){return d.properties.name===cur?2.2:0.9;});
+  mapPaths.filter(function(d){return d.properties.name===cur;}).raise();
+}
+
+/* ---------- TOOLTIPS ----------
+   One floating element, positioned so it never covers its own trigger:
+   prefers below, flips above when there isn't room, and clamps horizontally
+   so it stays fully on screen. Works on hover and on keyboard focus. */
+const tt=document.createElement('div');
+tt.id='tt'; tt.setAttribute('role','tooltip');
+document.body.appendChild(tt);
+let ttFor=null;
+
+function showTip(el){
+  const txt=el.getAttribute('data-tip');
+  if(!txt) return;
+  ttFor=el;
+  tt.innerHTML=txt;
+  tt.classList.add('on');
+  // measure after content is set
+  const r=el.getBoundingClientRect();
+  const tw=tt.offsetWidth, th=tt.offsetHeight, gap=9;
+  const vw=document.documentElement.clientWidth, vh=document.documentElement.clientHeight;
+  // vertical: below the element, flipping above if it would overflow
+  let top=r.bottom+gap;
+  if(top+th>vh-8) top=Math.max(8,r.top-th-gap);
+  // horizontal: centred on the element, clamped to the viewport
+  let left=r.left+r.width/2-tw/2;
+  left=Math.max(8,Math.min(left,vw-tw-8));
+  tt.style.top=top+'px';
+  tt.style.left=left+'px';
+}
+function hideTip(){ tt.classList.remove('on'); ttFor=null; }
+
+// Delegated so dynamically re-rendered cards and rows keep working.
+document.addEventListener('mouseover',function(e){
+  const el=e.target.closest('[data-tip]');
+  if(el&&el!==ttFor) showTip(el);
+});
+document.addEventListener('mouseout',function(e){
+  const el=e.target.closest('[data-tip]');
+  if(el&&(!e.relatedTarget||!e.relatedTarget.closest||e.relatedTarget.closest('[data-tip]')!==el)) hideTip();
+});
+document.addEventListener('focusin',function(e){
+  const el=e.target.closest('[data-tip]');
+  if(el) showTip(el); else hideTip();
+});
+document.addEventListener('focusout',hideTip);
+window.addEventListener('scroll',hideTip,true);
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') hideTip(); });
+
+function render(){drawCards();drawChart();drawTable();markMap();}
+
+document.querySelectorAll('.bar select,.bar input').forEach(function(el){
+  el.addEventListener('input',function(){
+    if(el.id==='st') view=null;
+    render();
+  });
+});
+
+// Reset restores every parameter to its sourced default. The selected state is
+// deliberately untouched, as is the chart zoom - only the model inputs revert.
+$('reset').addEventListener('click',function(){
+  ['ekwh','loss','mpg','up','pev','pgas'].forEach(function(id){ $(id).value=DEFAULTS[id]; });
+  render();
+  // brief confirmation so it's clear something happened
+  const b=$('reset'), t=b.textContent;
+  b.textContent='Reset \u2713'; b.classList.add('done');
+  clearTimeout(b._t);
+  b._t=setTimeout(function(){ b.textContent=t; b.classList.remove('done'); },1100);
+});
+
+render();
+</script>

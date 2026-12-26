@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic-tac-toe</title>
+<style>
+  :root {
+    --bg: #F7F5F0;
+    --card: #FFFFFF;
+    --border: #E3E0D6;
+    --text: #2C2C2A;
+    --text-secondary: #6B6A64;
+    --x-color: #0F6E56;
+    --o-color: #D85A30;
+    --win-border: #639922;
+    --cell-hover: #F1EFE8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1C1C1A;
+      --card: #262624;
+      --border: #3A3A37;
+      --text: #F1EFE8;
+      --text-secondary: #B4B2A9;
+      --x-color: #5DCAA5;
+      --o-color: #F0997B;
+      --win-border: #97C459;
+      --cell-hover: #2F2F2C;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    padding: 24px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 360px;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+    margin: 0 0 4px;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin: 0 0 1.5rem;
+  }
+  .scoreboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+  .score-box {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 0.75rem;
+    text-align: center;
+  }
+  .score-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin: 0 0 4px;
+  }
+  .score-value {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0;
+  }
+  #status {
+    display: block;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    min-height: 22px;
+  }
+  #board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 1.5rem;
+  }
+  .cell {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: 600;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 0;
+    color: var(--text);
+  }
+  .cell:hover:not(.filled) { background: var(--cell-hover); }
+  .cell.x { color: var(--x-color); }
+  .cell.o { color: var(--o-color); }
+  .cell.win { border: 2px solid var(--win-border); }
+  .buttons {
+    display: flex;
+    gap: 8px;
+  }
+  button.action {
+    flex: 1;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+  }
+  button.action:hover { background: var(--cell-hover); }
+  button.action:active { transform: scale(0.98); }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Tic-tac-toe</h1>
+  <p class="subtitle">Two players, one device</p>
+
+  <div class="scoreboard">
+    <div class="score-box">
+      <p class="score-label">Player X</p>
+      <p class="score-value" id="score-x">0</p>
+    </div>
+    <div class="score-box">
+      <p class="score-label">Draws</p>
+      <p class="score-value" id="score-draw">0</p>
+    </div>
+    <div class="score-box">
+      <p class="score-label">Player O</p>
+      <p class="score-value" id="score-o">0</p>
+    </div>
+  </div>
+
+  <span id="status" aria-live="polite">Player X's turn</span>
+
+  <div id="board">
+    <button class="cell" data-i="0" aria-label="Cell 1"></button>
+    <button class="cell" data-i="1" aria-label="Cell 2"></button>
+    <button class="cell" data-i="2" aria-label="Cell 3"></button>
+    <button class="cell" data-i="3" aria-label="Cell 4"></button>
+    <button class="cell" data-i="4" aria-label="Cell 5"></button>
+    <button class="cell" data-i="5" aria-label="Cell 6"></button>
+    <button class="cell" data-i="6" aria-label="Cell 7"></button>
+    <button class="cell" data-i="7" aria-label="Cell 8"></button>
+    <button class="cell" data-i="8" aria-label="Cell 9"></button>
+  </div>
+
+  <div class="buttons">
+    <button class="action" id="new-round">New round</button>
+    <button class="action" id="reset-scores">Reset scores</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var board = Array(9).fill('');
+  var roundStarter = 'X';
+  var current = roundStarter;
+  var gameOver = false;
+  var scores = { X: 0, O: 0, draw: 0 };
+  var lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+  var cells = Array.prototype.slice.call(document.querySelectorAll('.cell'));
+  var statusEl = document.getElementById('status');
+  var scoreXEl = document.getElementById('score-x');
+  var scoreOEl = document.getElementById('score-o');
+  var scoreDrawEl = document.getElementById('score-draw');
+
+  function checkResult(b) {
+    for (var l = 0; l < lines.length; l++) {
+      var a = lines[l][0], c = lines[l][1], d = lines[l][2];
+      if (b[a] && b[a] === b[c] && b[a] === b[d]) return { winner: b[a], line: lines[l] };
+    }
+    if (b.indexOf('') === -1) return { draw: true };
+    return null;
+  }
+
+  function updateScores() {
+    scoreXEl.textContent = scores.X;
+    scoreOEl.textContent = scores.O;
+    scoreDrawEl.textContent = scores.draw;
+  }
+
+  function handleClick(i) {
+    if (gameOver || board[i] !== '') return;
+    board[i] = current;
+    cells[i].textContent = current;
+    cells[i].classList.add('filled', current.toLowerCase());
+
+    var result = checkResult(board);
+    if (result && result.winner) {
+      gameOver = true;
+      scores[result.winner]++;
+      updateScores();
+      result.line.forEach(function (idx) { cells[idx].classList.add('win'); });
+      statusEl.textContent = 'Player ' + result.winner + ' wins!';
+    } else if (result && result.draw) {
+      gameOver = true;
+      scores.draw++;
+      updateScores();
+      statusEl.textContent = "It's a draw!";
+    } else {
+      current = current === 'X' ? 'O' : 'X';
+      statusEl.textContent = "Player " + current + "'s turn";
+    }
+  }
+
+  cells.forEach(function (cell) {
+    cell.addEventListener('click', function () {
+      handleClick(parseInt(cell.getAttribute('data-i'), 10));
+    });
+  });
+
+  document.getElementById('new-round').addEventListener('click', function () {
+    roundStarter = roundStarter === 'X' ? 'O' : 'X';
+    board = Array(9).fill('');
+    current = roundStarter;
+    gameOver = false;
+    cells.forEach(function (cell) {
+      cell.textContent = '';
+      cell.classList.remove('filled', 'x', 'o', 'win');
+    });
+    statusEl.textContent = "Player " + current + "'s turn";
+  });
+
+  document.getElementById('reset-scores').addEventListener('click', function () {
+    scores = { X: 0, O: 0, draw: 0 };
+    updateScores();
+  });
+})();
+</script>
+
+</body>
+</html>
