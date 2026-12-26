@@ -36,6 +36,10 @@
 window.SITE = {
   title: "Connor's Creations",
 
+  // Counts visits, popups and clicks. See them at https://connorcounter.goatcounter.com
+  // Set to "" to turn counting off.
+  counter: "connorcounter",
+
   // Buttons that open a form. Each one shows by the tabs (square) and at the bottom (text).
   // To remove one, delete its line.
   forms: [

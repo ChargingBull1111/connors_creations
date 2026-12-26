@@ -41,9 +41,28 @@
     return a;
   }
 
+  // Counting, with GoatCounter. Anything that happens before its script loads waits in line.
+  let waiting = [];
+  function track(name, title) {
+    if (!S.counter) return;
+    if (waiting) waiting.push([name, title]);
+    else window.goatcounter.count({ path: name, title: title, event: true });
+  }
+  function startCounter() {
+    if (!S.counter) return;
+    window.goatcounter = Object.assign({ title: S.title }, window.goatcounter);
+    const s = el('script');
+    s.async = true;
+    s.dataset.goatcounter = 'https://' + S.counter + '.goatcounter.com/count';
+    s.src = 'https://gc.zgo.at/count.js';
+    s.onload = () => { const w = waiting; waiting = null; w.forEach(x => track(...x)); };
+    document.head.append(s);
+  }
+
   function formLink(f, text) {
     const a = el('a', 'form', text);
     a.href = f.link; a.target = '_blank'; a.rel = 'noopener';
+    a.addEventListener('click', () => track('form: ' + f.square, 'Clicked ' + f.square));
     return a;
   }
 
@@ -141,6 +160,7 @@
     const o = $('p-open');
     o.textContent = p.link ? 'Open in a new tab' : 'Open';
     o.href = p.link || 'play.html?p=' + p.id;
+    o.onclick = () => track('open: ' + p.id, 'Opened ' + p.name);
     if (p.link) { o.target = '_blank'; o.rel = 'noopener'; }
     else { o.removeAttribute('target'); o.removeAttribute('rel'); }
   }
@@ -152,7 +172,7 @@
       if (!drawn) behind = { tab: tabOf(p.tab), subject: null };
       drawGallery();
       fill(p);
-      if (!popup.open) { popup.showModal(); popup.firstElementChild.scrollTop = $('p-details').scrollTop = 0; }
+      if (!popup.open) { track('popup: ' + p.id, 'Looked at ' + p.name); popup.showModal(); popup.firstElementChild.scrollTop = $('p-details').scrollTop = 0; }
     } else {
       behind = r;
       drawGallery();
@@ -186,4 +206,5 @@
   $('forms').replaceChildren(...(S.forms || []).map(f => formLink(f, f.text)));
   addEventListener('popstate', render);
   render();
+  startCounter();
 })();
