@@ -219,8 +219,7 @@ window.SITE = {
       covers: "Units 1–6, limits through integration.",
       what: `
         A full exam review with a study guide, a formula sheet and 301 practice problems that check your answers. Both AB and BC students can use it.
-        **Extra topics for BC only (they'll be marked):**
-        - Unit 4: other indeterminate forms, like 0 · ∞ and 1^∞
+        **Extra topics for BC only (they're marked "BC Only"):**
         - Unit 6: integration by parts
         - Unit 6: partial fractions
         - Unit 6: improper integrals`,
