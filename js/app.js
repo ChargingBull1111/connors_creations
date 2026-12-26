@@ -140,7 +140,7 @@
   function fill(p) {
     $('p-shot').src = 'screenshots/' + p.screenshot;
     $('p-shot').alt = 'Screenshot of ' + p.name;
-    $('p-name').textContent = p.name;
+    $('p-name').textContent = p.name.replace(/(\d)-(\d)/g, '$1-\u2060$2');   // keeps "1-6" on one line
     const text = (id, v) => { $(id).hidden = !v; return v; };
     if (text('p-badge', p.badge)) $('p-badge').textContent = p.badge;
     if (text('p-tag', p.tag)) $('p-tag').textContent = p.tag;

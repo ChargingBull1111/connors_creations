@@ -65,6 +65,7 @@ dialog::backdrop { background: rgba(8, 26, 20, .8); }
 h2 { font: 400 clamp(32px, 5vw, 51px)/1.02 var(--display); overflow-wrap: break-word; text-wrap: balance; }
 h3 { font-size: 17px; color: var(--ball); margin-bottom: 4px; }
 .details ul { margin: 0; padding-left: 20px; }
+.details section p + p { margin-top: 10px; }
 .details li + li { margin-top: 5px; }
 .details li::marker { color: var(--ball); }
 .note { font-weight: 600; border-left: 5px solid var(--ball); padding-left: 12px; }
