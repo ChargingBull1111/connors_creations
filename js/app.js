@@ -50,7 +50,9 @@
   }
   function startCounter() {
     if (!S.counter) return;
-    window.goatcounter = Object.assign({ title: S.title }, window.goatcounter);
+    // One line for the site, whatever apps add to the end of the link (?fbclid=... and so on).
+    const path = location.pathname.replace(/index\.html$/, '');
+    window.goatcounter = Object.assign({ title: S.title, path }, window.goatcounter);
     const s = el('script');
     s.async = true;
     s.dataset.goatcounter = 'https://' + S.counter + '.goatcounter.com/count';
