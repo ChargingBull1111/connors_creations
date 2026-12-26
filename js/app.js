@@ -20,7 +20,7 @@
     const [a, b] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
     if (a === 'p' && byId(b)) return { project: byId(b) };
     const tab = tabOf(a) || S.tabs[0];
-    const ok = S.projects.some(p => p.tab === tab.id && p.subject === b);
+    const ok = b === 'recent' ? tab.subjects : S.projects.some(p => p.tab === tab.id && p.subject === b);
     return { tab, subject: b && ok ? b : null };
   }
 
@@ -107,9 +107,12 @@
     $('subjects').hidden = !used.length;
     $('subjects').replaceChildren(...(used.length ? [
       link('#/' + tab.id, 'All', !subject),
+      link('#/' + tab.id + '/recent', 'Recent', subject === 'recent'),
       ...used.map(s => link('#/' + tab.id + '/' + s.id, s.name, s.id === subject))
     ] : []));
-    const show = inTab.filter(p => !subject || p.subject === subject);
+    const show = subject === 'recent'
+      ? [...inTab].sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+      : inTab.filter(p => !subject || p.subject === subject);
     $('grid').replaceChildren(...show.map(card));
   }
 

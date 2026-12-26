@@ -12,6 +12,8 @@
    name        The name on the card.
    tab         Which tab it's on: an id from "tabs" below.
    subject     Study only: an id from "subjects" below.
+   date        Study only: the day it was made, like "2026-12-10". The "Recent"
+               tab sorts by it. Add a time if two were made the same day.
    tag         Small label, like "Game" or "Interactive". Leave out for none.
    badge       A gold label next to the tag, like "Favorite". Leave out for none.
    device      A second label, like "Computer only". Leave out for none.
@@ -193,6 +195,7 @@ window.SITE = {
     /* ---------- Study ---------- */
     {
       id: "latin-verb-quiz", name: "Everything Advanced Latin", tab: "study", subject: "latin",
+      date: "2026-11-11",
       screenshot: "latin-verb-quiz.jpg",
       link: "https://claude.ai/artifact/7chXFNSqzvky6wWxww6LKp",
       course: "Latin",
@@ -209,6 +212,7 @@ window.SITE = {
     },
     {
       id: "calc-units-1-6", name: "AP Calc Units 1-6 (AB & BC)", tab: "study", subject: "calc",
+      date: "2026-12-10 11:33",
       screenshot: "calc-units-1-6.jpg",
       link: "https://claude.ai/artifact/Jcm9Epn5goHGh8kgRvbjPA",
       course: "AP Calculus BC",
@@ -225,6 +229,7 @@ window.SITE = {
     },
     {
       id: "gov-semester-review", name: "AP Gov Semester Exam Review", tab: "study", subject: "gov",
+      date: "2026-12-10 14:28",
       screenshot: "gov-semester-review.jpg",
       link: "https://claude.ai/artifact/3av8EAJyUK4C2vhUK4vsm1",
       course: "AP U.S. Government",
@@ -241,6 +246,7 @@ window.SITE = {
     },
     {
       id: "bio-unit-3", name: "AP Bio Unit 3", tab: "study", subject: "bio",
+      date: "2026-11-17 18:05",
       screenshot: "bio-unit-3.jpg",
       link: "https://claude.ai/artifact/CL2UwQ7TQEpiD3ntnCN1Yx",
       note: "Disclaimer: I don't take this class, so I can't check things as well or make the user experience as good since I don't know the information.",
@@ -258,6 +264,7 @@ window.SITE = {
     },
     {
       id: "magnetism", name: "AP Physics 2 Unit 12: Magnetism", tab: "study", subject: "physics",
+      date: "2026-12-03",
       screenshot: "magnetism.jpg",
       link: "https://claude.ai/artifact/8X654dB3mXSnkzXHn3FeEH",
       course: "AP Physics 2",
@@ -274,6 +281,7 @@ window.SITE = {
     },
     {
       id: "gov-unit-4", name: "AP Gov Unit 4", tab: "study", subject: "gov",
+      date: "2026-11-17 14:44",
       screenshot: "gov-unit-4.jpg",
       link: "https://claude.ai/artifact/7VZ7FPd1H1B2cT9iw4Fz3M",
       course: "AP U.S. Government",
@@ -290,6 +298,7 @@ window.SITE = {
     },
     {
       id: "cst-principles", name: "CST Principles Practice", tab: "study", subject: "theology",
+      date: "2026-11-18",
       screenshot: "cst-principles.jpg",
       link: "https://claude.ai/artifact/DJSjftis8V8nqFPZFUhafx",
       course: "Theology",
